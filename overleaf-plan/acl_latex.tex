@@ -1,0 +1,273 @@
+% This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
+\pdfoutput=1
+% In particular, the hyperref package requires pdfLaTeX in order to break URLs across lines.
+
+\documentclass[11pt]{article}
+
+% Let long URLs (e.g. the dataset link) break at hyphens.
+\PassOptionsToPackage{hyphens}{url}
+
+% Final version (no "review" option), so author names are shown.
+\usepackage{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+\usepackage[T1]{fontenc}
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% Avoid lines sticking into the margin in the narrow two-column layout.
+\setlength{\emergencystretch}{1.5em}
+
+% Placeholders still to fill in before submitting (printed in red).
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+
+% Four authors over two lines need a little more than the default 5cm.
+\setlength\titlebox{6.5cm}
+
+\title{Small and Fast: Distilled Romanian--Aromanian \\ Translation on CPU \\
+		\hfill \\
+		\small{Project plan, Machine Translation, 1st Semester of 2026--2027}}
+
+\author{Mihai Radu R\u{a}dulescu \\
+  \texttt{\fillin{email}@s.unibuc.ro} \\\And
+  \fillin{Second Author} \\
+  \texttt{\fillin{email}@s.unibuc.ro} \\\AND
+  \fillin{Third Author} \\
+  \texttt{\fillin{email}@s.unibuc.ro} \\\And
+  \fillin{Fourth Author} \\
+  \texttt{\fillin{email}@s.unibuc.ro} \\}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We plan to build a Romanian--Aromanian machine translation system that is both more accurate and much faster than the course baseline, a fine-tuned and distilled NLLB-600M model, when run in a CPU-only Colab notebook.
+Aromanian is an endangered Eastern Romance language without a single standard spelling, and only tens of thousands of parallel sentences exist for it.
+Our approach spends GPU time on a large fine-tuned teacher (NLLB-200 1.3B or 3.3B), uses it to create synthetic parallel data through sequence-level knowledge distillation and back-translation, and trains a small transformer student with a deep encoder and a shallow decoder (about 11--52M parameters), served with int8 weights through CTranslate2.
+We will compare our system with the baseline using chrF++, BLEU and paired significance tests on a held-out split, and release the code, the models and a notebook that reproduces every number.
+\end{abstract}
+
+
+\section{Introduction}
+\label{section:intro}
+
+Aromanian (\texttt{rup}) is an endangered Eastern Romance language spoken in the Balkans.
+It is closely related to Romanian (\texttt{ron}) but has several varieties and competing spelling standards.
+\citet{jerpelea2025dialectal} built the first neural translation system between Romanian, English and Aromanian, reporting BLEU scores between 17 and 32 depending on direction and genre, and deployed a quantized version on CPU.
+
+This semester's course competition asks for the most efficient and accurate Romanian$\leftrightarrow$Aromanian model whose inference runs on the CPU of a Colab notebook; training may use any amount of GPU.
+The baseline, a fine-tuned and distilled NLLB-600M that already runs in CTranslate2 with int8 weights and beam size 4, needs 3.2--3.8 seconds per sentence on that CPU (Table~\ref{tab:baseline}).
+Our goal is to beat it on both chrF++ and speed, in both directions, with differences that are statistically significant.
+
+\begin{table}[t]
+	\centering
+	\small
+	\begin{tabular}{lrrrr}
+		\hline
+		\textbf{Direction} & \textbf{BLEU} & \textbf{chrF++} & \textbf{ms/sent.} & \textbf{sent./s}\\
+		\hline
+		ron$\rightarrow$rup & 36.78 & 61.65 & 3774 & 0.26 \\
+		rup$\rightarrow$ron & 54.12 & 65.42 & 3214 & 0.31 \\
+		\hline
+	\end{tabular}
+	\caption{Baseline (fine-tuned, distilled NLLB-600M in CTranslate2 int8, beam size 4) as reported by the instructor on 10 sentences sampled from its own training data.}
+	\label{tab:baseline}
+\end{table}
+
+\paragraph{Summary of the approach.}
+We separate quality from speed (Figure~\ref{fig:pipeline}).
+Quality comes from a large teacher model fine-tuned on GPU.
+Speed comes from a small student trained on the real parallel data plus the teacher's translations of monolingual Romanian and Aromanian text.
+Only the student, quantized to int8, runs in the timed notebook.
+
+\paragraph{Why this project.}
+The setting is realistic for a low-resource language: a community translation service runs on modest CPUs, and a much faster model is much cheaper to serve.
+It also lets us study a question that matters beyond Aromanian: how small can a translation model be before it stops being useful for a closely related, low-resource language pair?
+
+\paragraph{Related work.}
+\citet{petrariu2024corpus} collected a multilingual parallel corpus for Aromanian, and \citet{jerpelea2025dialectal} released the largest Romanian--Aromanian corpus to date, with 80k cleaned sentence pairs; the course baseline builds on their work.
+NLLB-200 \citep{nllb2022} provides dense multilingual translation models from 600M to 3.3B parameters, which we use as teachers.
+Sequence-level knowledge distillation \citep{kim2016seqkd} trains a student on the teacher's beam-search outputs, and back-translation \citep{sennrich2016backtranslation} turns monolingual target-side text into synthetic parallel data.
+\citet{kasai2021deep} showed that a transformer with a deep encoder and a shallow decoder translates almost as well as a balanced one while decoding much faster; the CPU models behind Firefox Translations use a similar design.\footnote{\url{https://github.com/mozilla/translate}}
+
+\paragraph{Planned contributions.}
+Each member owns one workstream and reviews the others' work, since each of us will be questioned individually:
+\begin{itemize}
+	\item \textbf{Mihai Radu R\u{a}dulescu} -- \fillin{role, e.g. data and evaluation: corpus cleaning, held-out splits, spelling tags, evaluation harness and significance tests}.
+	\item \textbf{\fillin{Second Author}} -- \fillin{role, e.g. teacher models: fine-tuning NLLB-200 and generating and filtering synthetic data}.
+	\item \textbf{\fillin{Third Author}} -- \fillin{role, e.g. student models: tokenizer, architectures, size sweep and final fine-tuning}.
+	\item \textbf{\fillin{Fourth Author}} -- \fillin{role, e.g. CPU inference and reproducibility: CTranslate2 export, decoding settings, timing and the Colab notebook}.
+\end{itemize}
+
+\paragraph{What we want to learn.}
+\fillin{One or two sentences per member on what they want to learn from this project.}
+
+
+\section{Approach}
+\label{section:approach}
+
+All code will be in \fillin{repository URL}.
+Figure~\ref{fig:pipeline} shows the planned pipeline.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.85\textwidth]{figures/pipeline.png}
+	\caption{Planned pipeline. Training, left of the dashed line, may use any amount of GPU. Only the student, served with CTranslate2 in int8, runs in the timed CPU notebook.}
+	\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Data}
+Our parallel data is the course corpus, the limited version of the corpus of \citet{jerpelea2025dialectal}.\footnote{\url{https://huggingface.co/datasets/aronlp/aromanian-romanian-MT-corpus-limited}}
+It contains 10K--100K sentence pairs under a CC BY-NC 4.0 license, and its Aromanian side is automatically converted to both the Cunia and DIARO spelling standards.
+A source column covers 10 texts, including the Bible, literary translations, poetry and two dictionaries.
+\begin{itemize}
+	\item \textbf{Held-out splits.} Before any training we set aside development and test sets of about 1,000 pairs each, spread across sources and leaving out the word dictionary, as the baseline notebook does. Both are deduplicated against the training data on normalized text so that near-duplicates cannot leak.
+	\item \textbf{Spelling tags.} Each Aromanian sentence is tagged with its standard. The baseline notebook scores Aromanian in Cunia, so Cunia is our default output.
+	\item \textbf{Cleaning.} Unicode normalization (including the comma-below and cedilla variants of \emph{s} and \emph{t}), length-ratio filters, and removal of pairs the teacher scores as misaligned; the dataset card warns that some pairs were aligned automatically.
+	\item \textbf{Monolingual text.} Romanian news and Wikipedia text for the teacher to translate into Aromanian, and Aromanian text (Aromanian Wikipedia, the Aromanian service of Radio Romania International) for back-translation.
+\end{itemize}
+Because the corpus is non-commercial and gated, we will not redistribute it; our scripts download it with each user's own Hugging Face token.
+
+\subsection{Teacher models}
+We fine-tune NLLB-200 1.3B and 3.3B \citep{nllb2022} on the cleaned corpus in both directions, starting from the recipe of the course model.\footnote{\url{https://huggingface.co/aronlp/NLLB-rup-ron-eng}}
+We may also fine-tune one recent open-weights multilingual model in the same way.
+The course checkpoint is a candidate too, but it was trained on the whole corpus, so its scores on our development set are inflated; we therefore choose the teacher by the development scores of the students it produces.
+
+\subsection{Synthetic data}
+The teacher translates Romanian monolingual text into Aromanian and Aromanian text into Romanian.
+Following \citet{kim2016seqkd}, we keep its beam-search output as the training target, and we follow \citet{sennrich2016backtranslation} for the back-translated direction.
+We filter synthetic pairs by the teacher's model score and by round-trip agreement.
+
+\subsection{Student models}
+The student is a transformer trained from scratch in Hugging Face Transformers with a MarianMT configuration, so the same checkpoint loads in Transformers and in CTranslate2.
+Following \citet{kasai2021deep}, it has a deep encoder and a shallow decoder, because decoding time grows with the number of decoder layers.
+A single SentencePiece model \citep{kudo2018sentencepiece} with about 16k pieces covers both languages, and a target-language tag lets one model translate in both directions.
+We train the three sizes in Table~\ref{tab:students} on real plus synthetic pairs, then fine-tune briefly on the real pairs only.
+The smallest student that significantly beats the baseline becomes our submission.
+
+\begin{table}[t]
+	\centering
+	\small
+	\begin{tabular}{lcccc}
+		\hline
+		\textbf{Student} & \textbf{Width} & \textbf{FFN} & \textbf{Layers} & \textbf{Params}\\
+		\hline
+		S & 256 & 1024 & 6 / 2 & $\approx$11M \\
+		M & 512 & 2048 & 6 / 2 & $\approx$35M \\
+		L & 512 & 2048 & 6 / 6 & $\approx$52M \\
+		\hline
+	\end{tabular}
+	\caption{Planned student sizes (encoder / decoder layers), with a shared 16k vocabulary and tied embeddings. Parameter counts are estimates.}
+	\label{tab:students}
+\end{table}
+
+\subsection{CPU inference}
+The student runs through CTranslate2\footnote{\url{https://github.com/OpenNMT/CTranslate2}} with int8 weights, the same runtime and precision the baseline notebook already uses.
+All of our speed gain must therefore come from the model itself: fewer parameters, a shallow decoder and cheaper decoding than the baseline's beam size 4.
+We choose between greedy search and beam sizes 2 and 4 on the development set, sort inputs by length and batch them, and use all available CPU cores, as the baseline does.
+For timing we reuse the baseline notebook's benchmark: one warm-up sentence, then translation time only, without model loading.
+We report its numbers (total time, milliseconds per sentence, sentences and tokens per second) as the median of five runs, counting tokens with the NLLB tokenizer so they stay comparable.
+If CTranslate2 falls short, the fallback is the Marian int8 CPU decoder used by Firefox Translations.
+
+\subsection{Evaluation}
+We claim a win only when both chrF++ and speed are significantly better than the baseline's on our held-out test split, in each direction.
+Table~\ref{tab:baseline} shows the numbers the instructor reported for the baseline. Its checkpoint was trained on the whole corpus, so it has seen every sentence we can hold out; we still measure it again on our 1,000-pair test split, since 10 sentences are too few, and treat a win there as conservative.
+\begin{itemize}
+	\item \textbf{Metrics.} chrF++ \citep{popovic2017chrf}, with word order 2 as in the baseline notebook, as the main score and BLEU as a secondary one, both computed with sacreBLEU \citep{post2018sacrebleu}, whose signature we report. We also track BERTScore \citep{zhang2020bertscore}, because the final metric may change.
+	\item \textbf{Significance.} Paired approximate randomization against the baseline (sacreBLEU's paired test, 10,000 trials) and 95\% confidence intervals from paired bootstrap resampling \citep{koehn2004significance}. For speed, a paired permutation test over per-sentence times. The threshold is $p < 0.05$.
+	\item \textbf{Breakdown.} Scores per text source, using the corpus's source column.
+	\item \textbf{Ablations.} Teacher size; with and without distillation; student size; greedy search versus beam search; int8 versus 32-bit floats; Cunia versus DIARO output.
+\end{itemize}
+
+\subsection{Software, compute and schedule}
+We use PyTorch, Hugging Face Transformers, SentencePiece, CTranslate2 and sacreBLEU.
+Training runs on \fillin{GPU type, e.g. Colab or Kaggle}; we will report GPU hours for every model in the final version.
+Table~\ref{tab:timeline} gives the schedule.
+
+\begin{table}[t]
+	\centering
+	\small
+	\begin{tabular}{ll}
+		\hline
+		\textbf{Dates} & \textbf{Milestone}\\
+		\hline
+		Dec.~18 & Project plan submitted \\
+		Dec.~19 -- Dec.~31 & Baseline re-measured, splits, \\
+		& evaluation harness \\
+		Dec.~26 -- Jan.~6 & Teacher fine-tuning \\
+		Jan.~4 -- Jan.~16 & Distillation and students \\
+		Jan.~12 -- Jan.~21 & CPU speed, ablations, \\
+		& significance tests \\
+		Jan.~17 -- Jan.~24 & Notebook, repository, slides \\
+		Jan.~24 & Code freeze (end of semester) \\
+		\hline
+	\end{tabular}
+	\caption{Planned schedule. The code freeze falls on the last day of the semester; the presentation takes place in the exam session, on a date still to be announced.}
+	\label{tab:timeline}
+\end{table}
+
+
+\section{Limitations}
+\label{section:limitations}
+
+\paragraph{Spelling variation.}
+Aromanian is not standardized, and the corpus spellings are produced by automatic conversion.
+A reference in one standard penalizes a correct translation in another, so surface metrics such as chrF++ may understate quality, and a wrong guess about the test set's standard would lower our scores.
+
+\paragraph{Interference from Romanian.}
+The two languages share much vocabulary, so a teacher trained mostly on Romanian-heavy data may produce Aromanian with Romanian forms.
+Distillation can pass these errors on to the student, and chrF++ may not notice them because the forms are similar on the surface.
+
+\paragraph{Overlap with the baseline's training data.}
+Every sentence we can hold out was in the baseline's training data, so our test split favors the baseline and cannot measure how well it generalizes.
+Only the hidden test set compares both systems fairly.
+
+\paragraph{Small data and a hidden test set.}
+With at most tens of thousands of real pairs, some of them aligned automatically, our development set may not represent the hidden test set's genres.
+
+\paragraph{Metrics.}
+BERTScore relies on multilingual encoders that have seen very little Aromanian, so it may be unreliable for this language pair.
+
+\paragraph{Timing.}
+Colab CPUs are shared and vary between sessions, so speed comparisons are only fair when both systems run in the same session.
+
+\paragraph{Resources and license.}
+The approach needs substantial GPU time for the teacher, and the non-commercial data license also applies to the models we release.
+
+
+\section{Conclusions and Future Work}
+\label{section:conclusions}
+
+At this stage our main uncertainty is quality, not speed.
+A 35M-parameter student should decode far faster than a 600M model, but it may not match the baseline's chrF++ without enough good synthetic data.
+If we cannot beat both metrics, we will deliver a cleaned crawl of Radio Romania International with metadata, one of this year's proposed alternatives, which we need for back-translation anyway.
+Future work includes a COMET-style metric for Aromanian and augmenting the data with other Balkan languages.
+We will rewrite this section honestly once the experiments are done.
+
+\paragraph{Open questions for the instructor.}
+\begin{itemize}
+	\item The baseline notebook scores Aromanian in Cunia; will the hidden test set use Cunia too?
+	\item May an open-weights LLM serve as the teacher, if only the student runs at inference?
+	\item Will the final timing use the baseline notebook's benchmark (one warm-up sentence, translation time only, all CPU cores)?
+	\item Do the test sentences come from the same sources as the training corpus?
+	\item Which deadlines and grade weights from last year's template still apply? The course schedule lists a Projects session on Jan.~22.
+\end{itemize}
+
+
+% Entries for the entire Anthology, followed by custom entries
+\bibliography{anthology,custom}
+\bibliographystyle{acl_natbib}
+
+\end{document}
