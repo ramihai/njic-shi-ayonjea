@@ -37,18 +37,18 @@
 % Four authors over two lines need a little more than the default 5cm.
 \setlength\titlebox{6.5cm}
 
-\title{Small and Fast: Distilled Romanian--Aromanian \\ Translation on CPU \\
+\title{Njic shi ayonjea: Distilled Romanian--Aromanian \\ Translation on CPU \\
 		\hfill \\
 		\small{Project plan, Machine Translation, 1st Semester of 2026--2027}}
 
 \author{Mihai Radu R\u{a}dulescu \\
-  \texttt{\fillin{email}@s.unibuc.ro} \\\And
-  \fillin{Second Author} \\
-  \texttt{\fillin{email}@s.unibuc.ro} \\\AND
-  \fillin{Third Author} \\
-  \texttt{\fillin{email}@s.unibuc.ro} \\\And
-  \fillin{Fourth Author} \\
-  \texttt{\fillin{email}@s.unibuc.ro} \\}
+  \texttt{mihai-radu.radulescu@s.unibuc.ro} \\\And
+  Alexandra Mocanu \\
+  \texttt{alexandra.mocanu5@s.unibuc.ro} \\\AND
+  Adrian Manole \\
+  \texttt{adrian.manole@s.unibuc.ro@s.unibuc.ro} \\\And
+  Maksym Malakhov \\
+  \texttt{maksym.malakhov@s.unibuc.ro@s.unibuc.ro} \\}
 
 \begin{document}
 \maketitle
@@ -105,20 +105,23 @@ Sequence-level knowledge distillation \citep{kim2016seqkd} trains a student on t
 \paragraph{Planned contributions.}
 Each member owns one workstream and reviews the others' work, since each of us will be questioned individually:
 \begin{itemize}
-	\item \textbf{Mihai Radu R\u{a}dulescu} -- \fillin{role, e.g. data and evaluation: corpus cleaning, held-out splits, spelling tags, evaluation harness and significance tests}.
-	\item \textbf{\fillin{Second Author}} -- \fillin{role, e.g. teacher models: fine-tuning NLLB-200 and generating and filtering synthetic data}.
-	\item \textbf{\fillin{Third Author}} -- \fillin{role, e.g. student models: tokenizer, architectures, size sweep and final fine-tuning}.
-	\item \textbf{\fillin{Fourth Author}} -- \fillin{role, e.g. CPU inference and reproducibility: CTranslate2 export, decoding settings, timing and the Colab notebook}.
+	\item \textbf{Mihai Radu R\u{a}dulescu} -- data and evaluation: corpus cleaning, held-out splits, evaluation harness and significance tests.
+	\item \textbf{Maksym Malakhov} -- teacher models: fine-tuning NLLB-200 and generating and filtering synthetic data.
+	\item \textbf{Adrian Manole} -- student models: tokenizer, architectures, size sweep and final fine-tuning.
+	\item \textbf{Alexandra Mocanu} -- CPU inference and reproducibility: CTranslate2 export, decoding settings, timing and the Colab notebook.
 \end{itemize}
 
 \paragraph{What we want to learn.}
-\fillin{One or two sentences per member on what they want to learn from this project.}
+\textbf{Adrian Manole} wants to learn how asymmetric transformer architectures (deep encoders with shallow decoders) trade off decoding latency against translation quality, and how small models trained from scratch respond to sequence-level knowledge distillation in a low-resource setting.\\
+\textbf{Alexandra Mocanu} is interested in understanding how machine translation models can be optimized to run efficiently on CPUs, particularly how quantization and different decoding strategies affect translation speed and quality.\\
+\textbf{Maksym Malakhov} is interested in exploring the challenges of applying machine translation to underrepresented languages, particularly Romanian and Aromanian, and understanding how existing methods can be adapted to languages with limited resources.\\
+\textbf{Mihai R\u{a}dulescu} wants to explore the extent of existing Aromanian language resources and create a meaningful contribution to this cultural space.
 
 
 \section{Approach}
 \label{section:approach}
 
-All code will be in \fillin{repository URL}.
+All code will be in \url{https://github.com/ramihai/njic-shi-ayonjea}.
 Figure~\ref{fig:pipeline} shows the planned pipeline.
 
 \begin{figure*}[t]
@@ -193,7 +196,7 @@ Table~\ref{tab:baseline} shows the numbers the instructor reported for the basel
 
 \subsection{Software, compute and schedule}
 We use PyTorch, Hugging Face Transformers, SentencePiece, CTranslate2 and sacreBLEU.
-Training runs on \fillin{GPU type, e.g. Colab or Kaggle}; we will report GPU hours for every model in the final version.
+Training is planned to run on Colab (T4), 9070XT (local); we will report GPU hours for every model in the final version.
 Table~\ref{tab:timeline} gives the schedule.
 
 \begin{table}[t]
@@ -255,15 +258,6 @@ A 35M-parameter student should decode far faster than a 600M model, but it may n
 If we cannot beat both metrics, we will deliver a cleaned crawl of Radio Romania International with metadata, one of this year's proposed alternatives, which we need for back-translation anyway.
 Future work includes a COMET-style metric for Aromanian and augmenting the data with other Balkan languages.
 We will rewrite this section honestly once the experiments are done.
-
-\paragraph{Open questions for the instructor.}
-\begin{itemize}
-	\item The baseline notebook scores Aromanian in Cunia; will the hidden test set use Cunia too?
-	\item May an open-weights LLM serve as the teacher, if only the student runs at inference?
-	\item Will the final timing use the baseline notebook's benchmark (one warm-up sentence, translation time only, all CPU cores)?
-	\item Do the test sentences come from the same sources as the training corpus?
-	\item Which deadlines and grade weights from last year's template still apply? The course schedule lists a Projects session on Jan.~22.
-\end{itemize}
 
 
 % Entries for the entire Anthology, followed by custom entries
