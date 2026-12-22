@@ -1,0 +1,70 @@
+{
+  "seed": 2027,
+  "csv_sha256": "589fc68688082b9ed8f13dd36fdad48cb2bf5f49de8e6994fa73e326086cc61b",
+  "clean_v1_sha256": "7054eb1a96906266b27e82d1a827fa79a53114aa4f4fdc2a364d23b3e5bf3dfd",
+  "ids_sha256": {
+    "train": "4a3e4a8f53e37b4efbe0b290a2d384c03217ab3aff4904e560c61542a901db11",
+    "dev": "42305025d4011b64a2ce908c18ca4966ec944e4f64475d911f07c0d94d5eb4b5",
+    "test": "ada0cb3bab2033f44a3b5303cf81bc050ca246a17611fcedbddf06cc45ada79b"
+  },
+  "pairs": {
+    "train": 72642,
+    "dev": 992,
+    "test": 1015
+  },
+  "by_source": {
+    "train": {
+      "bible": 29201,
+      "dictionar_cuvinte": 26503,
+      "eroi_patati": 6012,
+      "tom_sawyer": 2928,
+      "divina_comedie": 2090,
+      "george_vranea": 2021,
+      "dictionar_expresii": 2007,
+      "un_veac_de_poezie_aromana": 1637,
+      "tao_tza": 243
+    },
+    "dev": {
+      "bible": 440,
+      "eroi_patati": 291,
+      "tom_sawyer": 82,
+      "divina_comedie": 52,
+      "george_vranea": 51,
+      "un_veac_de_poezie_aromana": 49,
+      "dictionar_expresii": 19,
+      "tao_tza": 8
+    },
+    "test": {
+      "bible": 440,
+      "eroi_patati": 310,
+      "tom_sawyer": 82,
+      "george_vranea": 52,
+      "divina_comedie": 52,
+      "un_veac_de_poezie_aromana": 50,
+      "dictionar_expresii": 20,
+      "tao_tza": 9
+    }
+  },
+  "from_authors_val": {
+    "train": 2013,
+    "dev": 701,
+    "test": 705
+  },
+  "novel_chapters": {
+    "dev": [
+      20,
+      32
+    ],
+    "test": [
+      10,
+      27
+    ]
+  },
+  "left_out": {
+    "repeated_within_dev_and_test": 2,
+    "shares_a_side_with_dev_or_test": {
+      "eroi_patati": 7,
+      "tom_sawyer": 1
+    }
+  }
+}

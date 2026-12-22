@@ -1,0 +1,98 @@
+{
+  "csv_sha256": "589fc68688082b9ed8f13dd36fdad48cb2bf5f49de8e6994fa73e326086cc61b",
+  "pairs_in": 77210,
+  "rules": {
+    "excluded_sources": [
+      "micul_print"
+    ],
+    "ratio": [
+      0.5,
+      2.0
+    ],
+    "ratio_min_chars": 20
+  },
+  "edited": {
+    "normalize": {
+      "total": 304,
+      "by_source": {
+        "un_veac_de_poezie_aromana": 292,
+        "bible": 12
+      }
+    },
+    "page_furniture": {
+      "total": 327,
+      "by_source": {
+        "eroi_patati": 300,
+        "un_veac_de_poezie_aromana": 27
+      }
+    }
+  },
+  "removed": {
+    "excluded_source": {
+      "total": 623,
+      "by_source": {
+        "micul_print": 623
+      }
+    },
+    "empty_side": {
+      "total": 60,
+      "by_source": {
+        "dictionar_cuvinte": 34,
+        "un_veac_de_poezie_aromana": 19,
+        "george_vranea": 3,
+        "bible": 2,
+        "dictionar_expresii": 1,
+        "eroi_patati": 1
+      }
+    },
+    "front_matter": {
+      "total": 1,
+      "by_source": {
+        "eroi_patati": 1
+      }
+    },
+    "page_number_in_text": {
+      "total": 169,
+      "by_source": {
+        "eroi_patati": 169
+      }
+    },
+    "length_ratio": {
+      "total": 334,
+      "by_source": {
+        "bible": 296,
+        "divina_comedie": 22,
+        "un_veac_de_poezie_aromana": 7,
+        "george_vranea": 5,
+        "tao_tza": 3,
+        "eroi_patati": 1
+      }
+    },
+    "duplicate": {
+      "total": 1364,
+      "by_source": {
+        "dictionar_cuvinte": 773,
+        "bible": 156,
+        "eroi_patati": 137,
+        "george_vranea": 120,
+        "dictionar_expresii": 107,
+        "tom_sawyer": 41,
+        "divina_comedie": 27,
+        "un_veac_de_poezie_aromana": 3
+      }
+    }
+  },
+  "pairs_out": 74659,
+  "pairs_out_by_source": {
+    "bible": 30081,
+    "dictionar_cuvinte": 26503,
+    "eroi_patati": 6622,
+    "tom_sawyer": 3093,
+    "george_vranea": 2124,
+    "divina_comedie": 2194,
+    "dictionar_expresii": 2046,
+    "un_veac_de_poezie_aromana": 1736,
+    "tao_tza": 260
+  },
+  "clean_v1_sha256": "7054eb1a96906266b27e82d1a827fa79a53114aa4f4fdc2a364d23b3e5bf3dfd"
+}

@@ -20,3 +20,6 @@ __pycache__/
 
 # Local secrets (e.g. a Hugging Face token)
 .env
+
+# Corpus text, raw or cleaned: gated CC BY-NC data, never commit it
+data/raw/
