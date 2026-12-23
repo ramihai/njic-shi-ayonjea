@@ -23,3 +23,6 @@ __pycache__/
 
 # Corpus text, raw or cleaned: gated CC BY-NC data, never commit it
 data/raw/
+
+# System outputs: translations of the gated corpus, shared privately. Scores are committed.
+results/**/*.hyp

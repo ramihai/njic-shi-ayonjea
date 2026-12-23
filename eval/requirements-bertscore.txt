@@ -1,0 +1,3 @@
+# Only for `score.py --bertscore`. Also downloads bert-base-multilingual-cased (714 MB).
+-r requirements.txt
+bert-score==0.3.13

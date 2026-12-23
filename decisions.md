@@ -83,6 +83,26 @@ The model approach (a large teacher, a small distilled student, CTranslate2 int8
 - **Date, decided by:** Dec 22, 2026, set while implementing
 - **Why:** scores can only be compared on the same sentences. Later cleaning, such as the teacher-score pass in January, changes train only. Models are chosen on dev; test is kept for the final numbers.
 
+### D18. The main score repairs letter encoding first, and the score without repair is saved too
+- **Date, decided by:** Dec 23, 2026, Mihai
+- **Why:** Romanian ș and ț also exist as the look-alikes ş and ţ. A perfect translation of dev written with the look-alikes loses 11.5 chrF++ points. Without the repair we could beat the baseline just on letter codes. The repair is the one used on the corpus, applied to the output and the reference of every system.
+- **Limits:** the baseline's notebook does not repair, and the hidden test may be scored without it. So our systems should write ș and ț themselves, and both scores are kept.
+- **Passed over:** scoring the text as it is, which would match the notebook exactly.
+
+### D19. BERTScore is optional and off by default
+- **Date, decided by:** Dec 23, 2026, Mihai
+- **Why:** the plan tracks it in case the final metric changes, but it needs a 714 MB model that, as far as we know, was not trained on Aromanian. It also separates systems poorly: Romanian references with every third word deleted still get 87.
+- **Passed over:** leaving it out until the metric changes; running it every time.
+
+### D20. System translations stay out of the repo, only scores are committed
+- **Date, decided by:** Dec 23, 2026, Mihai
+- **Why:** they are translations of the gated corpus, and good ones come close to its actual sentences (see D4). Each score file has a checksum of the translations it came from, so the team can share those privately and still check that they match.
+- **Passed over:** committing both, which is easier to share but publishes text very close to the corpus.
+
+### D21. sacreBLEU is pinned to 2.6.0
+- **Date, decided by:** Dec 23, 2026, set while implementing
+- **Why:** scores are only comparable if everyone computes them the same way. A test with fixed scores fails if an update changes them.
+
 ## Open
 
 - **What the baseline was trained on.** Its notebook says the corpus "has been used to train" it, but not whether the `val` rows or `eroi_patati` were included. Our plan states that the baseline has seen every sentence we can hold out, which goes further than that. To ask the instructor.

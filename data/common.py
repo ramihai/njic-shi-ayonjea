@@ -16,11 +16,13 @@ _CEDILLA = str.maketrans("şŞţŢ", "șȘțȚ")
 _STRAY_A = {
     "ron": str.maketrans("ǎǍãÃ", "ăĂăĂ"),  # Romanian has neither ǎ nor ã
     "rup": str.maketrans("ǎǍ", "ãÃ"),      # Cunia writes this vowel ã
+    "rup_diaro": str.maketrans("ǎǍ", "ăĂ"),  # DIARO writes it ă
 }
 
 
 def normalize(text, lang):
-    """Normalize one sentence. lang is "ron" or "rup" (Aromanian in Cunia spelling).
+    """Normalize one sentence. lang is "ron", "rup" (Aromanian in Cunia
+    spelling) or "rup_diaro".
 
     Used for the corpus, the monolingual text and, if the scoring does the same, the
     hidden test set. It only repairs encoding and spacing and never removes words.
