@@ -103,6 +103,25 @@ The model approach (a large teacher, a small distilled student, CTranslate2 int8
 - **Date, decided by:** Dec 23, 2026, set while implementing
 - **Why:** scores are only comparable if everyone computes them the same way. A test with fixed scores fails if an update changes them.
 
+### D22. The baseline is measured on dev as well as test
+- **Date, decided by:** Dec 23, 2026, set while implementing
+- **Why:** students are compared with it on dev, for example for the go/no-go on Jan 16. Without baseline scores on dev, we would have to look at test to know where we stand.
+
+### D23. The final comparison runs both systems on the same machine
+- **Date, decided by:** Dec 23, 2026, set while implementing
+- **Why:** on the notebook's 10 sentences our Mac gets 60.35 and 65.12 chrF++, and the notebook reports 61.65 and 65.42. The likely reason is that int8 math rounds differently on different processors. The Dec 23 scores are the target while we develop; the final numbers need the baseline and the student from one machine, preferably Colab, like the notebook.
+
+### D24. The submitted plan is not changed any more
+- **Date, decided by:** Dec 24, 2026, Mihai
+- **Why:** it was already handed in, so the repo should show what we submitted. What we learn afterwards, such as what the baseline has probably seen, goes into the report.
+
+### D25. The monolingual Romanian text includes literary prose
+- **Date, decided by:** Dec 24, 2026, Mihai
+- **Why:** the baseline gets 67 to 73 chrF++ on the Bible but only about 30 on the novel, so modern prose has the most room for improvement. Two thirds of our training pairs, leaving out the dictionaries, are Bible verses, and news and Wikipedia have little dialogue.
+- **Source:** the Romanian Wikisource (CC BY-SA 4.0), using works that are out of copyright, such as Liviu Rebreanu's novels. The one checked so far, *Jar*, has 65,000 words in modern spelling. Every sentence keeps a source label, and the share of prose is to be agreed with Maksym.
+- **Limits:** these novels are about a century old, and we don't know what kind of text the hidden test has.
+- **Passed over:** news and Wikipedia only, as in the submitted plan.
+
 ## Open
 
-- **What the baseline was trained on.** Its notebook says the corpus "has been used to train" it, but not whether the `val` rows or `eroi_patati` were included. Our plan states that the baseline has seen every sentence we can hold out, which goes further than that. To ask the instructor.
+- **What the baseline was trained on.** Its notebook says the corpus "has been used to train" it, but not whether the `val` rows or `eroi_patati` were included. A test on Dec 23, 2026 suggests that it did not see the `val` rows: it does clearly better on matching `train` rows, in both directions ([results/baseline/README.md](results/baseline/README.md)). Nothing is known about `eroi_patati`. The submitted plan says that the baseline has seen every sentence we can hold out, which is probably wrong; the report has to say it correctly (D24). Still to ask the instructor.

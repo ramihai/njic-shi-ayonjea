@@ -1,0 +1,72 @@
+{
+  "system": "baseline",
+  "split": "test",
+  "direction": "ron-rup",
+  "reference": "rup_cunia",
+  "sentences": 1015,
+  "empty_outputs": 0,
+  "scores": {
+    "chrf++": 52.05,
+    "bleu": 26.62
+  },
+  "scores_without_repair": {
+    "chrf++": 52.05,
+    "bleu": 26.62
+  },
+  "signatures": {
+    "chrf++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+  },
+  "by_origin": {
+    "authors_val": {
+      "sentences": 705,
+      "chrf++": 60.47,
+      "bleu": 35.09
+    }
+  },
+  "by_source": {
+    "bible": {
+      "sentences": 440,
+      "chrf++": 67.28,
+      "bleu": 41.05
+    },
+    "dictionar_expresii": {
+      "sentences": 20,
+      "chrf++": 19.15,
+      "bleu": 4.15
+    },
+    "divina_comedie": {
+      "sentences": 52,
+      "chrf++": 36.1,
+      "bleu": 8.22
+    },
+    "eroi_patati": {
+      "sentences": 310,
+      "chrf++": 30.38,
+      "bleu": 5.15
+    },
+    "george_vranea": {
+      "sentences": 52,
+      "chrf++": 50.48,
+      "bleu": 26.84
+    },
+    "tao_tza": {
+      "sentences": 9,
+      "chrf++": 27.2,
+      "bleu": 4.46
+    },
+    "tom_sawyer": {
+      "sentences": 82,
+      "chrf++": 42.39,
+      "bleu": 17.51
+    },
+    "un_veac_de_poezie_aromana": {
+      "sentences": 50,
+      "chrf++": 25.27,
+      "bleu": 4.16
+    }
+  },
+  "hyp_sha256": "49d754a89c19f513684b480c802f056b7c0b12f48bb77e4d30a2aecb679fc6fb",
+  "split_sha256": "ada0cb3bab2033f44a3b5303cf81bc050ca246a17611fcedbddf06cc45ada79b",
+  "git_commit": "c17a6c90d25cf6a7c3886ad85086a7cfcd4befd6"
+}
