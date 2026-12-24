@@ -45,6 +45,18 @@ The JSON also has the sacreBLEU signatures, the number of empty outputs, checksu
 - It separates systems poorly. Romanian references with every third word deleted still get 87, against 56 chrF++ and 13 BLEU.
 - As far as we know, the model was not trained on Aromanian, so scores for Aromanian output are a rough guide at best.
 
+## The baseline
+
+[results/baseline/README.md](../results/baseline/README.md) has the scores to beat. To reproduce them:
+
+```bash
+pip install -r eval/requirements-baseline.txt
+python eval/translate_baseline.py --split dev --direction ron-rup
+python eval/score.py results/baseline/dev.ron-rup.hyp --system baseline --split dev --direction ron-rup
+```
+
+The first run downloads the model (2.5 GB) and converts it. `python eval/seen_data_test.py` then tests whether the baseline was trained on the authors' `val` rows.
+
 ## Tests
 
 ```bash

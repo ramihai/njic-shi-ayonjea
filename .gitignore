@@ -26,3 +26,6 @@ data/raw/
 
 # System outputs: translations of the gated corpus, shared privately. Scores are committed.
 results/**/*.hyp
+
+# Downloaded and converted models
+models/

@@ -1,0 +1,8 @@
+# Only for `translate_baseline.py` and `seen_data_test.py`.
+-r requirements.txt
+ctranslate2==4.9.4
+huggingface_hub
+protobuf
+sentencepiece
+torch
+transformers==4.57.6
